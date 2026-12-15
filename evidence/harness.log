@@ -1,0 +1,35 @@
+case=valid-vote-alice result=ACCEPT vote fee=100 slots=1
+case=valid-vote-bob-weighted result=ACCEPT vote fee=140 slots=2
+case=vote-replacement result=ACCEPT vote fee=110 slots=2
+case=fee-too-high result=REJECT temBAD_FEE
+case=fee-at-threshold result=ACCEPT vote fee=1000 slots=1
+case=fee-zero result=ACCEPT vote fee=0 slots=1
+case=no-amm result=REJECT terNO_AMM
+case=empty-pool result=REJECT tecAMM_EMPTY
+case=non-lp-vote result=REJECT tecAMM_INVALID_TOKENS
+case=slots-full-small-no-override result=ACCEPT refreshed-no-slot fee=100
+case=slots-full-big-overrides result=ACCEPT vote fee=100 slots=8
+case=amendment-off result=REJECT temDISABLED
+case=amendment-gating-modelled result=ACCEPT ammEnabled-modelled
+case=account-deletion-interaction-modelled result=ACCEPT lp-exit-prunes-slot-modelled
+case=resource-exhaustion-10000-voters result=ACCEPT slots=8 fee=100
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=2ded8f1a5731d57416882ad3e47a4a2d088aeeec76045ca2671a6c6207c488db actual=e5c4eb323dd2398977c42de53d4cea1dc72d7e41b27e641d87fc539e194b3a9c result=ABORT before-regeneration
+result case=account-deletion-interaction-modelled final=ACCEPT lp-exit-prunes-slot-modelled
+result case=amendment-gating-modelled final=ACCEPT ammEnabled-modelled
+result case=amendment-off final=REJECT temDISABLED
+result case=empty-pool final=REJECT tecAMM_EMPTY
+result case=fee-at-threshold final=ACCEPT vote fee=1000 slots=1
+result case=fee-too-high final=REJECT temBAD_FEE
+result case=fee-zero final=ACCEPT vote fee=0 slots=1
+result case=manifest-tamper final=ABORT before-regeneration
+result case=no-amm final=REJECT terNO_AMM
+result case=non-lp-vote final=REJECT tecAMM_INVALID_TOKENS
+result case=resource-exhaustion-10000-voters final=ACCEPT slots=8 fee=100
+result case=shrunk-manifest final=ABORT before-regeneration
+result case=slots-full-big-overrides final=ACCEPT vote fee=100 slots=8
+result case=slots-full-small-no-override final=ACCEPT refreshed-no-slot fee=100
+result case=valid-vote-alice final=ACCEPT vote fee=100 slots=1
+result case=valid-vote-bob-weighted final=ACCEPT vote fee=140 slots=2
+result case=vote-replacement final=ACCEPT vote fee=110 slots=2
+harness=PASS
